@@ -16,8 +16,12 @@ export default function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+
+    // Dynamic API URL for Vercel deployment / local development fallback
+    const API_URL = import.meta.env.VITE_API_URL || '/api/generate-brand';
+
     try {
-      const response = await fetch('http://localhost:5000/api/generate-brand', {
+      const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -25,7 +29,7 @@ export default function App() {
       const data = await response.json();
       setResults(data);
     } catch (err) {
-      alert("Error connecting to backend server. Ensure backend is running on port 5000.");
+      alert("Error connecting to server. Ensure backend is running or API route is accessible.");
     } finally {
       setLoading(false);
     }
