@@ -22,9 +22,6 @@ app.post('/api/generate-brand', async (req, res) => {
   const hashtag = name.replace(/\s+/g, '');
 
   try {
-    // 4-second delay for UI loading feedback
-    await new Promise((resolve) => setTimeout(resolve, 4000));
-
     res.json({
       brandSummary: `${name} is positioned as a ${brandTone} ${ind} provider focused on delivering high-value solutions to ${audience}.`,
       logoInitials: name.charAt(0).toUpperCase(),
@@ -75,6 +72,12 @@ app.post('/api/generate-brand', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`⚡ BrandForge AI Backend running on http://localhost:${PORT}`);
-});
+// Run server locally when executed directly
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`⚡ BrandForge AI Backend running on http://localhost:${PORT}`);
+  });
+}
+
+// Export for Vercel serverless deployment
+module.exports = app;
