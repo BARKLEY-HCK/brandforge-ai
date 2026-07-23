@@ -72,8 +72,8 @@ app.post('/api/generate-brand', async (req, res) => {
   }
 });
 
-// Run server locally when executed directly
-if (process.env.NODE_ENV !== 'production') {
+// Run server locally when executed directly or when not on Vercel
+if (require.main === module || process.env.NODE_ENV !== 'production') {
   app.listen(PORT, () => {
     console.log(`⚡ BrandForge AI Backend running on http://localhost:${PORT}`);
   });
